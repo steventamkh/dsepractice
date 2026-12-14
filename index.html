@@ -230,7 +230,7 @@ const T = {
      confirmFinish:n=>`${n} question(s) not answered. Finish anyway?`,confirmQuit:"Quit this set? Your answers will be lost.",
      result:"Result",scoreSub:(c,n,t)=>`${c} out of ${n} correct${t?` · time used ${t}`:""}`,topic:"Topic",correct:"Correct",
      newSet:"New set",redo:n=>`Redo ${n} wrong`,review:"Review",onlyWrong:"Show wrong / unanswered only",
-     yours:"Your answer",key:"Answer",none:"—",dseL:"33 (DSE paper)",dseHint:"DSE paper mode: 33 questions from the years you chose, in the same topic proportions as a real Paper 1A — Heat 3, Mechanics 9, Waves 9, Electricity & Magnetism 9, Radioactivity & Nuclear Energy 3 — in topic order like the real paper. Choose Exam mode for the real timing (about 60 minutes).",dseShort:"Not enough questions in the chosen years for a full DSE paper — please choose more years.",paperQ:q=>q.P===2?`${q.y} DSE Paper 2 Q${q.q}`:`${q.y} DSE Q${q.n}`,
+     yours:"Your answer",key:"Answer",none:"—",dseL:"33 (DSE paper)",dseHint:"DSE paper mode: 33 questions from the years you chose, in the same topic proportions as a real Paper 1A — Heat 3, Mechanics 9, Waves 9, Electricity & Magnetism 9, Radioactivity & Nuclear Energy 3 — in topic order like the real paper. Choose Exam mode for the real timing (about 60 minutes).",dseOne:(y,n)=>`Only one year chosen: you will get the whole ${y} Paper 1A in its original order (${n} questions; questions outside the current syllabus or deleted by the HKEAA are left out).`,dseShort:"Not enough questions in the chosen years for a full DSE paper — please choose more years.",paperQ:q=>q.P===2?`${q.y} DSE Paper 2 Q${q.q}`:`${q.y} DSE Q${q.n}`,
      footer:"For internal teaching use only. Questions © Hong Kong Examinations and Assessment Authority. 2016 is available in Chinese only. Pre-2016-curriculum and HKEAA-deleted questions are excluded.",timeUp:"Time is up!",home:"🏠 Home",gateH:"Sign in to start practising",gateP:"Use your school Google account (@fss.edu.hk). Your results and wrong questions are saved to your account, so you can continue on any device.",signOut:"Sign out",saving:"Saving…",saved:"✓ Saved",needSign:"Sign in again to save",badDom:"Please sign in with your school account (@fss.edu.hk).",saveIn:"Your result is saved to your school account.",saveWait:"Saving your result…",saveFail:"Your result could not be saved yet. It is kept on this device and will be sent next time you sign in.",paperH:"Paper",p1:"Paper 1A (Compulsory)",p2:"Paper 2 (Electives)",selAll:"Select all",selNone:"Clear all",zoom:"Tap the question to enlarge",
      topicsN:{heat:"Heat",mech:"Mechanics",wave:"Waves",em:"Electricity & Magnetism",nuc:"Radioactivity & Nuclear Energy",astro:"Astronomy & Space Science",atom:"Atomic World",energy:"Energy & Use of Energy",med:"Medical Physics"}},
   C:{title:"DSE 物理 多項選擇題練習",subtitle:`香港中學文憑試 歷屆多項選擇題 — 卷一甲（2012–${SHOW_TO}）及卷二選修部分（2012–${SHOW_TO}）— 按年份或課題練習`,
@@ -244,7 +244,7 @@ const T = {
      confirmFinish:n=>`尚有 ${n} 題未作答，確定完成？`,confirmQuit:"確定離開？你的答案將不會保留。",
      result:"成績",scoreSub:(c,n,t)=>`${n} 題中答對 ${c} 題${t?` · 用時 ${t}`:""}`,topic:"課題",correct:"答對",
      newSet:"重新選題",redo:n=>`重做 ${n} 道錯題`,review:"題目檢討",onlyWrong:"只顯示答錯／未答",
-     yours:"你的答案",key:"答案",none:"—",dseL:"33（DSE 試卷）",dseHint:"DSE 試卷模式：從你選擇的年份抽取 33 題，課題比例與真正卷一甲相同 —— 熱學 3、力學 9、波動學 9、電與磁 9、放射性及核能 3，並如真正試卷般按課題次序排列。選擇「考試」模式即可按實際時間作答（約 60 分鐘）。",dseShort:"所選年份的題目不足以組成一份完整試卷，請多選幾個年份。",paperQ:q=>q.P===2?`${q.y} DSE 卷二 第 ${q.q} 題`:`${q.y} DSE 第 ${q.n} 題`,
+     yours:"你的答案",key:"答案",none:"—",dseL:"33（DSE 試卷）",dseHint:"DSE 試卷模式：從你選擇的年份抽取 33 題，課題比例與真正卷一甲相同 —— 熱學 3、力學 9、波動學 9、電與磁 9、放射性及核能 3，並如真正試卷般按課題次序排列。選擇「考試」模式即可按實際時間作答（約 60 分鐘）。",dseOne:(y,n)=>`只選了一個年份：會給你 ${y} 年卷一甲的全部題目，按原本題號次序排列（共 ${n} 題；已剔除超出現行課程及考評局刪除的題目）。`,dseShort:"所選年份的題目不足以組成一份完整試卷，請多選幾個年份。",paperQ:q=>q.P===2?`${q.y} DSE 卷二 第 ${q.q} 題`:`${q.y} DSE 第 ${q.n} 題`,
      footer:"只供校內教學用途。試題版權屬香港考試及評核局所有。已剔除超出現行課程及考評局刪除的題目。",timeUp:"時間到！",home:"🏠 主頁",gateH:"請先登入再開始練習",gateP:"請使用學校 Google 帳戶（@fss.edu.hk）登入。你的成績和錯題會儲存在帳戶中，可在任何裝置繼續練習。",signOut:"登出",saving:"儲存中…",saved:"✓ 已儲存",needSign:"請重新登入以儲存",badDom:"請使用學校帳戶（@fss.edu.hk）登入。",saveIn:"你的成績已儲存到學校帳戶。",saveWait:"正在儲存你的成績…",saveFail:"成績暫時未能儲存，已保留在此裝置，下次登入時會自動上傳。",paperH:"試卷",p1:"卷一甲（必修部分）",p2:"卷二（選修部分）",selAll:"全選",selNone:"全部取消",zoom:"點擊題目可放大",
      topicsN:{heat:"熱學",mech:"力學",wave:"波動學",em:"電與磁",nuc:"放射性及核能",astro:"天文學和航天科學",atom:"原子世界",energy:"能量及能源的使用",med:"醫學物理學"}}
 };
@@ -329,7 +329,8 @@ function gsiInit(){
 }
 const DSE_DIST={heat:3,mech:9,wave:9,em:9,nuc:3};
 const isDSE=()=>paper==="1"&&on("numChips")[0]==="dse";
-const dseShort=()=>{const p=pool();return TOPICS1.some(k=>p.filter(q=>q.t===k).length<DSE_DIST[k])};
+const oneYear=()=>on("yearChips").length===1;
+const dseShort=()=>{const p=pool();if(oneYear())return!p.length;return TOPICS1.some(k=>p.filter(q=>q.t===k).length<DSE_DIST[k])};
 function dsePaper(p){return TOPICS1.flatMap(k=>shuffle(p.filter(q=>q.t===k)).slice(0,DSE_DIST[k]))}
 function pool(){
   const ys=on("yearChips").map(Number), ts=isDSE()?TOPICS1:on("topicChips"), ext=$("extChip").getAttribute("aria-pressed")==="true";
@@ -338,7 +339,7 @@ function pool(){
 function refresh(){
   const t=T[lang], n=pool().length;
   const dse=isDSE(),short=dse&&dseShort(); $("topicRow").classList.toggle("hidden",dse); $("orderRow").classList.toggle("hidden",dse);
-  $("numHint").classList.toggle("hidden",!dse); $("numHint").textContent=short?t.dseShort:t.dseHint; $("numHint").style.color=short?"var(--bad)":"";
+  $("numHint").classList.toggle("hidden",!dse); $("numHint").textContent=short?t.dseShort:dse&&oneYear()?t.dseOne(on("yearChips")[0],n):t.dseHint; $("numHint").style.color=short?"var(--bad)":"";
   $("poolInfo").textContent=t.pool(n); $("startBtn").disabled=!n||short;
   $("modeHint").textContent=on("modeChips")[0]==="exam"?t.examHint:t.practiceHint;
   const w=store.get(WK(),[]).filter(id=>ALLID().has(id)); $("wrongInfo").textContent=t.wrongInfo(w.length); $("wrongBtn").disabled=!w.length;
@@ -357,7 +358,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function start(list,redo){
   let qs=list||pool();
   const order=list?"random":on("orderChips")[0], num=list?"all":on("numChips")[0];
-  if(num==="dse")qs=dsePaper(qs); else if(order==="random")shuffle(qs=[...qs]); else qs=[...qs].sort((a,b)=>a.y-b.y||(a.P||1)-(b.P||1)||(a.q||"").localeCompare(b.q||"")||a.n-b.n);
+  if(num==="dse")qs=oneYear()?[...qs].sort((a,b)=>a.n-b.n):dsePaper(qs); else if(order==="random")shuffle(qs=[...qs]); else qs=[...qs].sort((a,b)=>a.y-b.y||(a.P||1)-(b.P||1)||(a.q||"").localeCompare(b.q||"")||a.n-b.n);
   if(num!=="all"&&num!=="dse")qs=qs.slice(0,+num);
   const mode=list?"practice":on("modeChips")[0];
   S={qs,src:redo||(list?"redo":"setup"),dse:num==="dse",ans:Array(qs.length).fill(null),flag:qs.map(q=>flagSet().has(qid(q))),i:0,mode,t0:Date.now(),limit:mode==="exam"?Math.round(qs.length*1.8*60):0};
