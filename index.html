@@ -66,7 +66,11 @@
   footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
   .acct{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
   .acct b{color:var(--ink);font-weight:600}
-  .acct .st.ok{color:var(--good)}.acct .st.err{color:var(--bad)}
+  .acct .st.ok{color:var(--good)}
+  .acct .stat,.acct .wk{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .acct .wk>i{display:inline-block;width:48px;height:6px;background:var(--line);border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}
+  .acct .wk>i>i{display:block;height:100%;background:var(--accent);border-radius:3px}
+  .cele{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-weight:600;margin:12px 0 0}.acct .st.err{color:var(--bad)}
   .gate{text-align:center;padding:36px 20px}
   .gate h2{font-size:1.3rem;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 8px}
   .gate p{color:var(--muted);margin:0 auto 18px;max-width:460px}
@@ -197,6 +201,7 @@
         <thead><tr><th data-t="topic"></th><th data-t="correct"></th><th></th></tr></thead>
         <tbody id="topicTable"></tbody>
       </table>
+      <div id="cele"></div>
       <p class="hint" id="saveInfo"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
         <button class="btn" onclick="showSetup()" data-t="newSet"></button>
@@ -231,7 +236,7 @@ const T = {
      result:"Result",scoreSub:(c,n,t)=>`${c} out of ${n} correct${t?` · time used ${t}`:""}`,topic:"Topic",correct:"Correct",
      newSet:"New set",redo:n=>`Redo ${n} wrong`,review:"Review",onlyWrong:"Show wrong / unanswered only",
      yours:"Your answer",key:"Answer",none:"—",dseL:"33 (DSE paper)",examDse:"Timed: 50 minutes for the whole paper, as in the real exam. Answers are shown at the end.",dseHint:"DSE paper mode: 33 questions from the years you chose, in the same topic proportions as a real Paper 1A — Heat 3, Mechanics 9, Waves 9, Electricity & Magnetism 9, Radioactivity & Nuclear Energy 3 — in topic order like the real paper. Choose Exam mode for the real timing (50 minutes).",dseOne:(y,n)=>`Only one year chosen: you will get the whole ${y} Paper 1A in its original order (${n} questions; questions outside the current syllabus or deleted by the HKEAA are left out).`,dseShort:"Not enough questions in the chosen years for a full DSE paper — please choose more years.",paperQ:q=>q.P===2?`${q.y} DSE Paper 2 Q${q.q}`:`${q.y} DSE Q${q.n}`,
-     footer:"For internal teaching use only. Questions © Hong Kong Examinations and Assessment Authority. 2016 is available in Chinese only. Pre-2016-curriculum and HKEAA-deleted questions are excluded.",timeUp:"Time is up!",home:"🏠 Home",gateH:"Sign in to start practising",gateP:"Use your school Google account (@fss.edu.hk). Your results and wrong questions are saved to your account, so you can continue on any device.",signOut:"Sign out",saving:"Saving…",saved:"✓ Saved",needSign:"Sign in again to save",badDom:"Please sign in with your school account (@fss.edu.hk).",saveIn:"Your result is saved to your school account.",saveWait:"Saving your result…",saveFail:"Your result could not be saved yet. It is kept on this device and will be sent next time you sign in.",paperH:"Paper",p1:"Paper 1A (Compulsory)",p2:"Paper 2 (Electives)",selAll:"Select all",selNone:"Clear all",zoom:"Tap the question to enlarge",
+     footer:"For internal teaching use only. Questions © Hong Kong Examinations and Assessment Authority. 2016 is available in Chinese only. Pre-2016-curriculum and HKEAA-deleted questions are excluded.",timeUp:"Time is up!",home:"🏠 Home",gateH:"Sign in to start practising",gateP:"Use your school Google account (@fss.edu.hk). Your results and wrong questions are saved to your account, so you can continue on any device.",signOut:"Sign out",statQ:"questions",statC:"correct",statTip:"Questions you have finished (on all devices)",weekL:"This week",weekTip:g=>`Weekly goal: ${g} questions (resets every Monday)`,goalHit:"🎯 Weekly goal reached — great work!",mile:n=>`🎉 Milestone: you have finished ${n} questions!`,saving:"Saving…",saved:"✓ Saved",needSign:"Sign in again to save",badDom:"Please sign in with your school account (@fss.edu.hk).",saveIn:"Your result is saved to your school account.",saveWait:"Saving your result…",saveFail:"Your result could not be saved yet. It is kept on this device and will be sent next time you sign in.",paperH:"Paper",p1:"Paper 1A (Compulsory)",p2:"Paper 2 (Electives)",selAll:"Select all",selNone:"Clear all",zoom:"Tap the question to enlarge",
      topicsN:{heat:"Heat",mech:"Mechanics",wave:"Waves",em:"Electricity & Magnetism",nuc:"Radioactivity & Nuclear Energy",astro:"Astronomy & Space Science",atom:"Atomic World",energy:"Energy & Use of Energy",med:"Medical Physics"}},
   C:{title:"DSE 物理 多項選擇題練習",subtitle:`香港中學文憑試 歷屆多項選擇題 — 卷一甲（2012–${SHOW_TO}）及卷二選修部分（2012–${SHOW_TO}）— 按年份或課題練習`,
      years:"年份",topics:"課題",ext:"延伸部分題目 (*)",extOn:"包括 * 題目",extHint:"標有 * 的題目涉及延伸部分（甲類學生毋須作答）。",
@@ -245,7 +250,7 @@ const T = {
      result:"成績",scoreSub:(c,n,t)=>`${n} 題中答對 ${c} 題${t?` · 用時 ${t}`:""}`,topic:"課題",correct:"答對",
      newSet:"重新選題",redo:n=>`重做 ${n} 道錯題`,review:"題目檢討",onlyWrong:"只顯示答錯／未答",
      yours:"你的答案",key:"答案",none:"—",examDse:"計時：全卷 50 分鐘，與正式考試相同，完成後才顯示答案。",dseL:"33（DSE 試卷）",dseHint:"DSE 試卷模式：從你選擇的年份抽取 33 題，課題比例與真正卷一甲相同 —— 熱學 3、力學 9、波動學 9、電與磁 9、放射性及核能 3，並如真正試卷般按課題次序排列。選擇「考試」模式即可按實際時間作答（50 分鐘）。",dseOne:(y,n)=>`只選了一個年份：會給你 ${y} 年卷一甲的全部題目，按原本題號次序排列（共 ${n} 題；已剔除超出現行課程及考評局刪除的題目）。`,dseShort:"所選年份的題目不足以組成一份完整試卷，請多選幾個年份。",paperQ:q=>q.P===2?`${q.y} DSE 卷二 第 ${q.q} 題`:`${q.y} DSE 第 ${q.n} 題`,
-     footer:"只供校內教學用途。試題版權屬香港考試及評核局所有。已剔除超出現行課程及考評局刪除的題目。",timeUp:"時間到！",home:"🏠 主頁",gateH:"請先登入再開始練習",gateP:"請使用學校 Google 帳戶（@fss.edu.hk）登入。你的成績和錯題會儲存在帳戶中，可在任何裝置繼續練習。",signOut:"登出",saving:"儲存中…",saved:"✓ 已儲存",needSign:"請重新登入以儲存",badDom:"請使用學校帳戶（@fss.edu.hk）登入。",saveIn:"你的成績已儲存到學校帳戶。",saveWait:"正在儲存你的成績…",saveFail:"成績暫時未能儲存，已保留在此裝置，下次登入時會自動上傳。",paperH:"試卷",p1:"卷一甲（必修部分）",p2:"卷二（選修部分）",selAll:"全選",selNone:"全部取消",zoom:"點擊題目可放大",
+     footer:"只供校內教學用途。試題版權屬香港考試及評核局所有。已剔除超出現行課程及考評局刪除的題目。",timeUp:"時間到！",home:"🏠 主頁",gateH:"請先登入再開始練習",gateP:"請使用學校 Google 帳戶（@fss.edu.hk）登入。你的成績和錯題會儲存在帳戶中，可在任何裝置繼續練習。",signOut:"登出",statQ:"題",statC:"答對",statTip:"你已完成的題數（所有裝置合計）",weekL:"本週",weekTip:g=>`每週目標：${g} 題（逢星期一重新計算）`,goalHit:"🎯 已達成本週目標，做得好！",mile:n=>`🎉 里程碑：你已完成 ${n} 題！`,saving:"儲存中…",saved:"✓ 已儲存",needSign:"請重新登入以儲存",badDom:"請使用學校帳戶（@fss.edu.hk）登入。",saveIn:"你的成績已儲存到學校帳戶。",saveWait:"正在儲存你的成績…",saveFail:"成績暫時未能儲存，已保留在此裝置，下次登入時會自動上傳。",paperH:"試卷",p1:"卷一甲（必修部分）",p2:"卷二（選修部分）",selAll:"全選",selNone:"全部取消",zoom:"點擊題目可放大",
      topicsN:{heat:"熱學",mech:"力學",wave:"波動學",em:"電與磁",nuc:"放射性及核能",astro:"天文學和航天科學",atom:"原子世界",energy:"能量及能源的使用",med:"醫學物理學"}}
 };
 const TOPICS1=["heat","mech","wave","em","nuc"], TOPICS2=["astro","atom","energy","med"], TOPICS=[...TOPICS1,...TOPICS2];
@@ -292,11 +297,18 @@ function showGate(){
   const e=$("gateErr");e.textContent=accSt==="bad"?T[lang].badDom:"";e.classList.toggle("hidden",accSt!=="bad");
   if(gsiReady())google.accounts.id.renderButton($("gsiBtn"),{type:"standard",size:"large",shape:"pill",text:"signin_with",locale:lang==="C"?"zh-HK":"en"});
 }
+let ST=null;const GOAL_DEF=50,MILES=[100,250,500,1000,1500,2000,3000,4000,5000];
+function weekStart(){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return+x}
+function statSum(){if(!ST)return null;const w=weekStart();let tot=0,cor=0,wk=0;ST.hist.forEach(([t,n,c])=>{tot+=n;cor+=c;if(t>=w)wk+=n});return{tot,cor,wk,goal:ST.goal}}
+function addStat(n,c){if(!ST)return[];const b=statSum();ST.hist.push([Date.now(),n,c]);const a=statSum(),out=[];
+  const m=MILES.filter(x=>b.tot<x&&a.tot>=x).pop();if(m)out.push(["mile",m]);if(b.wk<a.goal&&a.wk>=a.goal)out.push(["goal"]);return out}
+function statHTML(){const s=statSum();if(!s)return"";const t=T[lang],p=Math.min(100,Math.round(100*s.wk/s.goal));
+  return `<span class="stat" title="${esc(t.statTip)}">📚 <b>${s.tot}</b> ${esc(t.statQ)} · ✓ ${s.cor} ${esc(t.statC)}</span><span class="wk" title="${esc(t.weekTip(s.goal))}">${esc(t.weekL)} <b>${s.wk}/${s.goal}</b><i><i style="width:${p}%"></i></i>${s.wk>=s.goal?" 🎯":""}</span>`}
 function setAcc(st,msg){
   accSt=st||"";accMsg=msg||"";const t=T[lang],a=$("acct");
   if(!user){a.innerHTML="";showGate();return}
   const s2={sync:["",t.saving],ok:["ok",t.saved],expired:["err",t.needSign],err:["err","⚠ "+accMsg]}[accSt]||["",""];
-  a.innerHTML=`<span>👤 <b>${esc(user.name)}</b></span>${s2[1]?`<span class="st ${s2[0]}">${esc(s2[1])}</span>`:""}<button class="btn ghost small" onclick="signOut()">${esc(t.signOut)}</button>`;
+  a.innerHTML=`<span>👤 <b>${esc(user.name)}</b></span>${statHTML()}${s2[1]?`<span class="st ${s2[0]}">${esc(s2[1])}</span>`:""}<button class="btn ghost small" onclick="signOut()">${esc(t.signOut)}</button>`;
   const si=$("saveInfo");if(si)si.textContent=accSt==="ok"?t.saveIn:accSt==="sync"?t.saveWait:accSt?t.saveFail:"";
 }
 function pend(){return store.get(PK(),{a:[],w:false})}
@@ -318,10 +330,11 @@ async function onCred(r){
   tok=r.credential;tokExp=(p.exp||0)*1000;user={email:String(p.email).toLowerCase(),name:p.name||p.email};store.set("dsemc_acct",1);
   $("gate").classList.add("hidden");if(first)showSetup();setAcc("sync");
   try{await flush();const d=await api({action:"load",token:tok});if(!d.ok)throw new Error(d.error||"error");
-    if(Array.isArray(d.wrong))store.set(WK(),d.wrong);if(Array.isArray(d.flagged))store.set(FK(),d.flagged);setAcc("ok")}catch(e){setAcc("err",e.message)}
+    if(Array.isArray(d.wrong))store.set(WK(),d.wrong);if(Array.isArray(d.flagged))store.set(FK(),d.flagged);
+    ST=Array.isArray(d.hist)?{hist:d.hist.map(r=>[Date.parse(r[0]),+r[1]||0,+r[2]||0]),goal:+d.goal||GOAL_DEF}:null;setAcc("ok")}catch(e){setAcc("err",e.message)}
   if(!$("setup").classList.contains("hidden"))refresh();
 }
-function signOut(){clearInterval(timerId);S=null;user=null;tok=null;store.set("dsemc_acct",0);try{google.accounts.id.disableAutoSelect()}catch(e){}setAcc()}
+function signOut(){clearInterval(timerId);S=null;ST=null;user=null;tok=null;store.set("dsemc_acct",0);try{google.accounts.id.disableAutoSelect()}catch(e){}setAcc()}
 function gsiInit(){
   if(gsiInit.done||!gsiReady())return;gsiInit.done=1;
   google.accounts.id.initialize({client_id:ACC.cid,callback:onCred,auto_select:true,hd:ACC.dom});
@@ -411,12 +424,14 @@ function finish(){
   S.qs.forEach((q,k)=>{if(S.ans[k]===q.a)w.delete(qid(q));else w.add(qid(q))});
   store.set(WK(),[...w]);
   const yrs=[...new Set(S.qs.map(q=>q.y))].sort();
+  S.cele=addStat(S.qs.length,S.qs.filter((q,k)=>S.ans[k]===q.a).length);
   sync({part:(S.src==="redo"?"Wrong-question redo – ":S.src==="flag"?"Flagged review – ":"")+(S.qs[0]&&S.qs[0].P===2?"Paper 2":S.dse?"Paper 1A – DSE paper (33)":"Paper 1A")+` (${yrs.length>3?yrs[0]+"–"+yrs[yrs.length-1]:yrs.join(", ")})`,
     topics:TOPICS.filter(k=>S.qs.some(q=>q.t===k)).map(k=>T.E.topicsN[k]),mode:S.mode,total:S.qs.length,
     correct:S.qs.filter((q,k)=>S.ans[k]===q.a).length,seconds:S.used,wrongIds:S.qs.filter((q,k)=>S.ans[k]!==q.a).map(qid),qIds:S.qs.map(qid)});
   $("quiz").classList.add("hidden");$("results").classList.remove("hidden");syncHome();renderResults();scrollTo(0,0);
 }
 function renderResults(){
+  $("cele").innerHTML=(S.cele||[]).map(([k,n])=>`<p class="cele">${esc(k==="mile"?T[lang].mile(n):T[lang].goalHit)}</p>`).join("");
   const t=T[lang], n=S.qs.length, c=S.qs.filter((q,k)=>S.ans[k]===q.a).length;
   $("score").textContent=`${Math.round(100*c/n)}%`;
   $("scoreSub").textContent=t.scoreSub(c,n,fmt(S.used));
